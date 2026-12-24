@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ข่าวสารนิติ · Onboarding · MDM</title><meta name="theme-color" content="#123D7A">
+<link rel="icon" href="favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--nf:60px;--navy:#123D7A;--blue:#2f7be0;--mu:#5b6f8c;--bd:#dbe6f6;--pk:#ff8fb8;--yl:#ffd86b;--mt:#8fe3c7;--lv:#c5b3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans Thai','Sarabun',system-ui,sans-serif;color:#0f2a55;min-height:100vh;
+background:radial-gradient(circle at 12% 8%,#fff 0 40px,transparent 41px),radial-gradient(circle at 88% 22%,#fff9 0 60px,transparent 61px),linear-gradient(180deg,#bfdcff,#dcecff 28%,#fff1f7 70%,#fffaf0);background-attachment:fixed;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.w{max-width:780px;margin:0 auto;padding:14px 14px 40px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:18px 16px 16px;margin-bottom:14px;background:linear-gradient(135deg,#5aa7ff,#8ec5ff 55%,#ffc4dd);box-shadow:0 8px 0 #bcd9f5,0 14px 26px rgba(18,61,122,.18);border:3px solid #fff}
+.hero .cl{position:absolute;background:#fff;border-radius:99px;opacity:.8;animation:fl 16s linear infinite}
+.hero .cl:before,.hero .cl:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.hero .c1{top:14px;left:-80px;width:70px;height:20px}.hero .c1:before{width:30px;height:30px;left:10px;top:-15px}.hero .c1:after{width:24px;height:24px;left:34px;top:-10px}
+.hero .c2{top:58px;left:-80px;width:54px;height:16px;animation-duration:24s;animation-delay:-10s}.hero .c2:before{width:24px;height:24px;left:8px;top:-12px}.hero .c2:after{width:18px;height:18px;left:28px;top:-8px}
+@keyframes fl{from{transform:translateX(0)}to{transform:translateX(130vw)}}
+.hero .row{position:relative;display:flex;align-items:center;gap:12px}
+.hero .lg{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #bcd9f5;overflow:hidden;border:3px solid #fff}
+.hero .lg img{width:100%;height:100%;object-fit:contain}
+.hero h1{margin:0;font-family:'Mali','Noto Sans Thai',sans-serif;font-size:26px;line-height:1.2;color:#fff;text-shadow:0 2px 0 #123D7A55,0 0 12px #123D7A33}
+.hero small{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--navy);background:#fffd;border-radius:99px;padding:3px 12px}
+.hero .sp{position:absolute;font-size:18px;animation:tw 2.6s ease-in-out infinite}.hero .s1{right:16px;top:10px}.hero .s2{right:54px;bottom:10px;animation-delay:-1s}.hero .s3{right:100px;top:18px;animation-delay:-1.8s;font-size:14px}
+@keyframes tw{0%,100%{transform:scale(.8) rotate(0);opacity:.7}50%{transform:scale(1.25) rotate(18deg);opacity:1}}
+.tabs{position:fixed;left:0;right:0;bottom:calc(var(--nf) + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 12px 12px;scrollbar-width:none;background:linear-gradient(180deg,#ffffff00,#ffffffd9 28%,#fff);border-top:2px solid #e6f0fc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.tabs::-webkit-scrollbar{display:none}
+body.rd .tabs{display:none}
+.tabs button{flex:none;border:2.5px solid #fff;background:#fff;color:var(--navy);font:inherit;font-weight:800;font-size:13.5px;padding:7px 14px;border-radius:99px;cursor:pointer;box-shadow:0 3px 0 #cfe0f7;transition:transform .15s,box-shadow .15s}
+.tabs button:active{transform:translateY(2px);box-shadow:0 1px 0 #cfe0f7}
+.tabs button.on{background:linear-gradient(135deg,#4a8fe7,#7bb4ff);color:#fff;box-shadow:0 3px 0 #2f6fc4}
+.st{position:relative;background:#fff;border-radius:28px;padding:16px 14px 14px;margin:20px 0 22px;box-shadow:0 6px 0 #cfe0f7,0 12px 22px rgba(18,61,122,.12);border:3px solid #fff;animation:up .5s ease both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.st:before{content:"";position:absolute;left:18px;right:18px;top:-9px;height:16px;border-radius:99px;background:repeating-linear-gradient(90deg,#ffc4dd 0 14px,#ffe9a8 14px 28px,#bfe9ff 28px 42px);opacity:.9;z-index:0}
+.st h2{position:relative;margin:6px 0 4px;font-family:'Mali','Noto Sans Thai',sans-serif;font-size:20px;line-height:1.3;color:var(--navy)}
+.st .m{font-size:12.5px;color:var(--mu);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:600}
+.tag{display:inline-block;font-weight:800;font-size:12px;border-radius:99px;padding:3px 12px;background:#e6f1ff;color:#2f6fc4;border:2px solid #fff;box-shadow:0 2px 0 #cfe0f7}
+.tag.t1{background:#ffe3ee;color:#c2447a;box-shadow:0 2px 0 #ffc4dd}.tag.t2{background:#e4fff5;color:#1b8a68;box-shadow:0 2px 0 #b9efd9}.tag.t3{background:#fff4d4;color:#a8780a;box-shadow:0 2px 0 #ffe29a}.tag.t4{background:#efe8ff;color:#6b4bd1;box-shadow:0 2px 0 #d9ccff}
+.dt{background:#f2f8ff;border-radius:99px;padding:3px 10px}
+p.sm{position:relative;margin:4px 0 14px 8px;font-size:14px;line-height:1.6;color:#0f2a55;background:#fff8e1;border:2px dashed #ffd86b;border-radius:18px 18px 18px 4px;padding:10px 14px 10px 38px}
+p.sm.c{display:block;padding-bottom:0;height:calc(3.2em + 20px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}
+p.sm:before{content:"💬";position:absolute;left:10px;top:9px;font-size:18px}
+.im1{display:grid;gap:14px}
+.pg{position:relative;background:#f6faff;border-radius:20px;padding:8px;border:2px solid #cfe0f7;box-shadow:0 3px 0 #e1ecfb}
+.pg img{display:block;width:100%;height:auto;border-radius:14px;cursor:zoom-in;background:#eaf3ff}
+.pg .n{position:absolute;left:-4px;top:-8px;z-index:1;min-width:34px;height:26px;padding:0 9px;border-radius:99px;background:linear-gradient(135deg,#ff8fb8,#ffb199);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 0 #e56a98;transform:rotate(-6deg)}
+.pg:nth-child(even) .n{background:linear-gradient(135deg,#4a8fe7,#7bb4ff);box-shadow:0 2px 0 #2f6fc4;transform:rotate(5deg)}
+.em{text-align:center;color:var(--mu);padding:34px 10px;font-weight:700}.em b{display:block;font-size:44px;margin-bottom:6px}
+button.tg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:2.5px solid #fff;font:inherit;font-weight:800;font-size:14.5px;color:#fff;cursor:pointer;padding:11px 16px;border-radius:99px;background:linear-gradient(135deg,#ff8fb8,#ffb199);box-shadow:0 4px 0 #e56a98}button.tg:active{transform:translateY(2px);box-shadow:0 2px 0 #e56a98}button.tg.o{background:linear-gradient(135deg,#4a8fe7,#7bb4ff);box-shadow:0 4px 0 #2f6fc4}.im1{margin-top:14px}.st h2{cursor:pointer}
+a.bk{display:inline-flex;align-items:center;gap:6px;margin-top:6px;color:#fff;background:linear-gradient(135deg,#4a8fe7,#7bb4ff);font-weight:800;text-decoration:none;border-radius:99px;padding:9px 18px;border:2.5px solid #fff;box-shadow:0 3px 0 #2f6fc4}
+footer{text-align:center;color:var(--mu);font-size:12.5px;margin:22px 0 8px;font-weight:700}
+#up{position:fixed;right:14px;bottom:calc(84px + var(--nf) + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:linear-gradient(135deg,#ff8fb8,#ffb199);color:#fff;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #e56a98,0 8px 16px rgba(0,0,0,.15);opacity:0;pointer-events:none;transition:opacity .2s}
+#up.on{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.sec{display:flex;gap:10px;margin:0 0 4px}
+.sec button{flex:1;border:3px solid #fff;font:inherit;font-weight:800;font-size:15px;color:var(--navy);background:#fff;border-radius:22px;padding:12px 8px;cursor:pointer;box-shadow:0 4px 0 #cfe0f7;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.25}
+.sec button small{font-size:11.5px;font-weight:700;color:var(--mu)}
+.sec button.on{background:linear-gradient(135deg,#4a8fe7,#7bb4ff);color:#fff;box-shadow:0 4px 0 #2f6fc4}.sec button.on small{color:#eaf3ff}
+.sec button.ob.on{background:linear-gradient(135deg,#ff8fb8,#ffb199);box-shadow:0 4px 0 #e56a98}
+.sec button:active{transform:translateY(2px)}
+.tag.t5{background:#efe8ff;color:#6c4bd1;box-shadow:0 2px 0 #d6c9ff}
+p.sm.ob:before{content:"📌"}
+.hub{display:flex;flex-direction:column;gap:14px;margin:4px 0 8px}
+.hub button{display:flex;align-items:center;gap:14px;text-align:left;width:100%;border:3px solid #fff;font:inherit;color:var(--navy);background:#fff;border-radius:26px;padding:16px 16px;cursor:pointer;box-shadow:0 5px 0 #cfe0f7;line-height:1.3}
+.hub button:active{transform:translateY(3px);box-shadow:0 2px 0 #cfe0f7}
+.hub .n{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;box-shadow:inset 0 0 0 2.5px currentColor}
+.hub .ic{flex:none;font-size:34px}.hub .tx{flex:1;min-width:0}.hub .tx b{display:block;font-size:17px}.hub .tx small{display:block;font-size:12.5px;font-weight:700;color:var(--mu);margin-top:2px}.hub .go{flex:none;font-size:22px;font-weight:900}
+.hub .h1{background:linear-gradient(135deg,#fff3f0,#ffe3dc);color:#d6493b;box-shadow:0 5px 0 #f5b8ae}
+.hub .h2{background:linear-gradient(135deg,#eef5ff,#dbeaff);color:#2f6fc4;box-shadow:0 5px 0 #b5d0f5}
+.hub .h3{background:linear-gradient(135deg,#fff0f7,#ffe0ee);color:#d1457f;box-shadow:0 5px 0 #f3b3cf}
+.hub .tx b,.hub .tx small{color:inherit}.hub .tx small{opacity:.8}
+.bkh{display:block;width:100%;margin:0 0 6px;border:3px solid #fff;font:inherit;font-weight:800;font-size:14px;color:var(--navy);background:#fff;border-radius:22px;padding:10px;cursor:pointer;box-shadow:0 3px 0 #cfe0f7}
+.pin{display:inline-block;background:#ffe3dc;color:#d6493b;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800;box-shadow:0 2px 0 #f5b8ae}
+
+/* v208: หมวดเป็นปุ่มในหน้า (ไม่ลอย) + รองรับ PC/แท็บเล็ต/iPad */
+.tabs{position:static!important;display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:2px 0 12px;background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.rd .tabs{display:none!important}
+.tabs button{font-size:14px;padding:8px 15px}
+#up{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.sec{flex-direction:column}
+.sec .bkh{max-width:340px}
+@media(min-width:700px){.w{padding:22px 24px 48px}.hero{padding:24px 24px 22px;border-radius:36px}.hero .lg{width:76px;height:76px}.hero h1{font-size:34px}.hero small{font-size:15px}.st{padding:22px 24px 20px}.st h2{font-size:24px}p.sm{font-size:16px}button.tg{font-size:16px;padding:13px 20px}.tabs button{font-size:15px}.pg{padding:10px}}
+@media(min-width:820px){.w{max-width:980px}}
+@media(min-width:1200px){.w{max-width:1100px}.st h2{font-size:26px}}
+@media(min-width:900px){.hub{flex-direction:row}.hub button{flex:1;flex-direction:column;text-align:center;padding:26px 18px;gap:8px}.hub .tx b{font-size:20px}.hub .tx small{font-size:14px}.hub .go{display:none}.hub .ic{font-size:52px}.hub .n{position:absolute;margin:-8px 0 0 -8px}.hub button{position:relative}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="shim.js"></script>
+</head><body><div class="w">
+<div class="hero"><i class="cl c1"></i><i class="cl c2"></i><span class="sp s1">✨</span><span class="sp s2">🌸</span><span class="sp s3">⭐</span>
+<div class="row"><div class="lg"><img src="logo-cert.jpg" alt="MDM Management Group"></div><div><h1 id="ht">📰 ข่าวสารนิติ</h1><small id="hs">🎨 สตอรี่บอร์ด · เรื่องน่ารู้ในการทำงานนิติบุคคล</small></div></div></div>
+<div class="sec" id="sec"></div>
+<nav class="tabs" id="tabs" aria-label="หมวดข่าว"></nav>
+<div id="list"></div>
+<a class="bk" href="https://mdm-day.netlify.app/">🏠 กลับไปแอป MDM Day</a>
+<footer>💙 บริหารโดย MDM Management Group 💙</footer></div><button id="up" type="button" aria-label="กลับขึ้นด้านบน" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div id="lb" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:9;background:rgba(10,25,55,.92);align-items:center;justify-content:center;padding:12px"><img id="lbi" alt="" style="max-width:100%;max-height:100%;border-radius:12px"></div>
+<script>
+/* ข่าวสารนิติ = รูปสตอรี่บอร์ด (collection "news") · Onboarding = ข้อมูลการทำงานที่ผู้ดูแลระบบลงในแอป (collection "onboard") · ข่าวประชาสัมพันธ์ (collection "announce") — ผู้ดูแลระบบ (ADMIN) ลงข้อมูลในแอปเท่านั้น */
+var BUILTIN=[{title:'ถนนหน้าบ้านใคร นิติหมู่บ้านช่วยเคลียร์',tag:'การใช้ชีวิตในโครงการ',date:'2026-12-23',sum:'เมื่อเพื่อนบ้านทะเลาะกันเรื่องจอดรถขวางทาง ขยะ เสียงดัง และสัตว์เลี้ยง นิติบุคคลเป็นคนกลางช่วยเคลียร์: กรรมสิทธิ์ส่วนตัวจบที่แนวรั้ว ส่วนถนน ทางเท้า และจุดกลับรถเป็นพื้นที่ส่วนกลางที่ทุกคนใช้ร่วมกัน ใช้กติกาส่วนรวมและมติที่ประชุมใหญ่มาตัดสินให้เป็นธรรม ยึดหลัก 3 ส. สวยงาม สบายใจ สมานฉันท์',imgs:['neighbor-01.jpg','neighbor-02.jpg','neighbor-03.jpg','neighbor-04.jpg','neighbor-05.jpg']},{title:'ปราบรถจอดขวางหน้าบ้านอย่างเป็นระเบียบ',tag:'ความปลอดภัย',date:'2026-12-23',sum:'เมื่อรถจอดขวางหน้าบ้าน นิติบุคคลจัดการเป็นระบบ ไม่ใช่แค่แปะกระดาษเตือน: (1) รับเรื่องร้องเรียนและตรวจทะเบียนรถกับฐานข้อมูล (2) โทรประสานให้เจ้าของรถมาขยับ (3) เลยเวลาผ่อนผันแล้วล็อกล้อตามระเบียบหมู่บ้าน ค่าปรับเข้าหมวดรายรับอื่นๆ ของส่วนกลาง (4) ปิดงานและสรุปในรายงานประจำเดือน พร้อมประชาสัมพันธ์ป้องกันการเกิดซ้ำ',imgs:['parking-01.jpg','parking-02.jpg','parking-03.jpg','parking-04.jpg','parking-05.jpg']},{title:'เปลี่ยนทีมบริหารหมู่บ้านยังไงไม่ให้สะดุด',tag:'งานนิติบุคคล',date:'2026-12-23',sum:'ขั้นตอนการรับมอบงานนิติบุคคล 5 ขั้น: (1) จัดหมวดหมู่เอกสารและคู่มือปฏิบัติงาน ตรวจกระทบยอดกับ Statement ธนาคาร (2) คัดแยกลูกหนี้ 3 ระดับ (3) ตรวจ Defect อาคารและระบบจริง แล้วทำแผน PM Master Plan (4) โอนย้ายฐานข้อมูลสมาชิก ระบบแจ้งซ่อม และงานค้าง พร้อมคุมสิทธิ์ข้อมูลส่วนบุคคล (5) ประชุมรับมอบ 3 ฝ่าย (Hand Over AGM) ลงนามร่วมกัน',imgs:['handover-01.jpg','handover-02.jpg','handover-03.jpg','handover-04.jpg','handover-05.jpg']},{title:'เคลียร์หนี้ค่าส่วนกลางด้วยระบบ 3 ระดับ',tag:'ค่าส่วนกลาง',date:'2026-12-23',sum:'ติดตามหนี้ค่าส่วนกลางอย่างเป็นธรรมและตรวจสอบได้ ด้วยกลไก 3 ระดับ: (1) หนังสือแจ้งเตือน Notice ตัดไฟแต่ต้นลม (2) สัญญาผ่อนชำระที่ผู้จัดการอนุมัติ (3) ดำเนินคดีเมื่อคณะกรรมการอนุมัติและมีหลักฐานครบ',imgs:['debt3-01.jpg','debt3-02.jpg','debt3-03.jpg','debt3-04.jpg','debt3-05.jpg','debt3-06.jpg','debt3-07.jpg','debt3-08.jpg','debt3-09.jpg','debt3-10.jpg','debt3-11.jpg','debt3-12.jpg']}],TAGS=['ทั้งหมด','งานนิติบุคคล','การใช้ชีวิตในโครงการ','ความปลอดภัย','ค่าส่วนกลาง'],EMO={'ทั้งหมด':'🌈','งานนิติบุคคล':'🏢','การใช้ชีวิตในโครงการ':'🏡','ความปลอดภัย':'🛡️','ค่าส่วนกลาง':'💰'},TC={'งานนิติบุคคล':'t2','การใช้ชีวิตในโครงการ':'t3','ความปลอดภัย':'t4','ค่าส่วนกลาง':'t1'},STORIES=BUILTIN.slice(),cur='ทั้งหมด',loading=false,sec=(function(){var h=location.search+location.hash;return /ann|announce/i.test(h)?'ann':/onboard|sec=ob/i.test(h)?'ob':/story|news(?!\.)|sec=news/i.test(h)?'news':'hub'})(),AN=[],OB=[],OBTAGS=['ทั้งหมด','เริ่มงาน','ขั้นตอนการทำงาน','ระบบและแอป','เอกสาร / แบบฟอร์ม','ติดต่อ / ช่วยเหลือ'],OBEMO={'ทั้งหมด':'🌈','เริ่มงาน':'🚀','ขั้นตอนการทำงาน':'🧭','ระบบและแอป':'📱','เอกสาร / แบบฟอร์ม':'📄','ติดต่อ / ช่วยเหลือ':'☎️'},ocur='ทั้งหมด',$=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ds(d){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],p=String(d).split('-');return p.length==3?(+p[2])+' '+m[+p[1]-1]+' '+p[0]:esc(d)}
+function tgl(i){if(STORIES[i]){STORIES[i]._o=!STORIES[i]._o;draw()}}
+function zoom(i,j){var u=STORIES[i]&&STORIES[i].imgs[j];if(!u)return;$('lbi').src=u;$('lb').style.display='flex'}
+function setSec(k){sec=k;draw();try{window.scrollTo(0,0)}catch(e){}}
+function setTag(t){if(sec=='ob')ocur=t;else cur=t;draw()}
+function otgl(i){if(OB[i]){OB[i]._o=!OB[i]._o;draw()}}
+function ozoom(i,j){var u=OB[i]&&OB[i].imgs&&OB[i].imgs[j];if(!u)return;$('lbi').src=u;$('lb').style.display='flex'}
+function nl(t){return esc(t).replace(/\n/g,'<br>')}
+function aotgl(i){if(AN[i]){AN[i]._o=!AN[i]._o;draw()}}
+function azoom(i,k){var u=AN[i]&&AN[i].imgs&&AN[i].imgs[k];if(!u)return;$('lbi').src=u;$('lb').style.display='flex'}
+function drawAnn(){var L=AN.map(function(s,i){s._i=i;return s});
+$('list').innerHTML=loading?'<div class="em"><b>🍓</b>กำลังโหลด…</div>':L.length?L.map(function(s){var n=(s.imgs||[]).length,o=s._o;return '<section class="st"><h2 onclick="aotgl('+s._i+')">'+esc(s.title)+'</h2><div class="m">'+(s.pin?'<span class="pin">📌 สำคัญ</span>':'')+'<span class="dt">🗓 '+ds(s.date)+'</span></div>'+(s.body?'<p class="sm ob'+(o?'':' c')+'">'+nl(s.body)+'</p>':'')+'<button type="button" class="tg'+(o?' o':'')+'" onclick="aotgl('+s._i+')">'+(o?'🙈 ย่อ':'📖 อ่านรายละเอียด'+(n?' · '+n+' รูป':''))+'</button>'+(o&&n?'<div class="im1">'+s.imgs.map(function(u,k){return '<div class="pg"><span class="n">รูป '+(k+1)+'/'+n+'</span><img loading="lazy" src="'+esc(u)+'" alt="'+esc(s.title)+'" onclick="azoom('+s._i+','+k+')"></div>'}).join('')+'</div>':'')+'</section>'}).join(''):'<div class="em"><b>📢</b>ยังไม่มีข่าวประชาสัมพันธ์ในตอนนี้</div>'}
+function draw(){var isO=sec=='ob',tg=isO?OBTAGS:TAGS,cu=isO?ocur:cur,em=isO?OBEMO:EMO,T={hub:['📰 ข่าวสาร MDM','เลือกหัวข้อที่อยากอ่านได้เลย'],ann:['📢 ข่าวประชาสัมพันธ์สำคัญ','ประกาศและเรื่องที่ทุกคนควรรู้'],news:['🎨 การ์ตูนสตอรี่บอร์ด','เรื่องน่ารู้ในการทำงานนิติบุคคล'],ob:['🚀 Onboarding','ข้อมูลการทำงานสำหรับพนักงาน · เริ่มงานให้เข้าใจง่าย']}[sec];
+$('ht').textContent=T[0];$('hs').textContent=T[1];document.title=T[0].replace(/^\S+\s/,'')+' · MDM';
+$('tabs').style.display=(sec=='news'||sec=='ob')?'':'none';
+if(sec=='hub'){$('sec').innerHTML='';$('list').innerHTML='<div class="hub"><button type="button" class="h1" onclick="setSec(\'ann\')"><span class="n">1</span><span class="ic">📢</span><span class="tx"><b>ข่าวประชาสัมพันธ์สำคัญ</b><small>ประกาศและเรื่องที่ทุกคนควรรู้</small></span><span class="go">›</span></button><button type="button" class="h2" onclick="setSec(\'news\')"><span class="n">2</span><span class="ic">🎨</span><span class="tx"><b>การ์ตูนสตอรี่บอร์ด</b><small>เรื่องน่ารู้ในการทำงานนิติบุคคล</small></span><span class="go">›</span></button><button type="button" class="h3" onclick="setSec(\'ob\')"><span class="n">3</span><span class="ic">🚀</span><span class="tx"><b>Onboarding</b><small>ข้อมูลการทำงานสำหรับพนักงาน</small></span><span class="go">›</span></button></div>';document.body.classList.remove('rd');return}
+$('sec').innerHTML='<button type="button" class="bkh" onclick="setSec(\'hub\')">‹ กลับเมนูข่าวสาร</button>';
+if(sec=='ann'){document.body.classList.toggle('rd',AN.some(function(x){return x._o}));drawAnn();return}
+$('tabs').innerHTML=tg.map(function(t){return '<button type="button" class="'+(t==cu?'on':'')+'" onclick="setTag(\''+esc(t)+'\')">'+(em[t]||'📌')+' '+esc(t)+'</button>'}).join('');
+if(isO){var LO=OB.map(function(s,i){s._i=i;return s}).filter(function(s){return cu=='ทั้งหมด'||s.cat==cu});
+document.body.classList.toggle('rd',LO.some(function(x){return x._o}));
+$('list').innerHTML=loading?'<div class="em"><b>🍓</b>กำลังโหลด…</div>':LO.length?LO.map(function(s){var n=(s.imgs||[]).length;return '<section class="st"><h2 onclick="otgl('+s._i+')">'+esc(s.title)+'</h2><div class="m"><span class="tag t5">'+(OBEMO[s.cat]||'📌')+' '+esc(s.cat||'ทั่วไป')+'</span><span class="dt">🗓 '+ds(s.date)+'</span></div>'+(s.body?'<p class="sm ob'+(s._o?'':' c')+'">'+nl(s.body)+'</p>':'')+'<button type="button" class="tg'+(s._o?' o':'')+'" onclick="otgl('+s._i+')">'+(s._o?'🙈 ย่อ':'📖 อ่านรายละเอียด'+(n?' · '+n+' รูป':''))+'</button>'+(s._o&&n?'<div class="im1">'+s.imgs.map(function(u,j){return '<div class="pg"><span class="n">รูป '+(j+1)+'/'+n+'</span><img loading="lazy" src="'+esc(u)+'" alt="'+esc(s.title)+'" onclick="ozoom('+s._i+','+j+')"></div>'}).join('')+'</div>':'')+'</section>'}).join(''):'<div class="em"><b>🐣</b>ยังไม่มีข้อมูลในหมวดนี้ เดี๋ยวผู้ดูแลระบบมาลงให้นะ</div>';return}
+var L=STORIES.map(function(s,i){s._i=i;return s}).filter(function(s){return cu=='ทั้งหมด'||s.tag==cu});
+document.body.classList.toggle('rd',L.some(function(x){return x._o}));$('list').innerHTML=loading?'<div class="em"><b>🍓</b>กำลังโหลด…</div>':L.length?L.map(function(s){return '<section class="st"><h2 onclick="tgl('+s._i+')">'+esc(s.title)+'</h2><div class="m"><span class="tag '+(TC[s.tag]||'')+'">'+(EMO[s.tag]||'📌')+' '+esc(s.tag)+'</span><span class="dt">🗓 '+ds(s.date)+'</span></div>'+(s.sum?'<p class="sm'+(s._o?'':' c')+'">'+esc(s.sum)+'</p>':'')+'<button type="button" class="tg'+(s._o?' o':'')+'" onclick="tgl('+s._i+')">'+(s._o?'🙈 ซ่อนสตอรี่บอร์ด':'📖 ดูสตอรี่บอร์ด ('+(s.imgs||[]).length+' หน้า)')+'</button>'+(s._o?'<div class="im1">'+(s.imgs||[]).map(function(u,j){return '<div class="pg"><span class="n">หน้า '+(j+1)+'/'+s.imgs.length+'</span><img loading="lazy" src="'+esc(u)+'" alt="'+esc(s.title)+'" onclick="zoom('+s._i+','+j+')"></div>'}).join('')+'</div>':'')+'</section>'}).join(''):'<div class="em"><b>🐣</b>ยังไม่มีเรื่องในหมวดนี้ เดี๋ยวมาเล่าให้ฟังนะ</div>'}
+draw();
+window.addEventListener('scroll',function(){$('up').classList.toggle('on',window.scrollY>400)},{passive:true});
+(async function(){var db=null,tm=function(p){return Promise.race([p,new Promise(function(_,r){setTimeout(r,6000)})])};
+try{db=await window.claude.use('db')}catch(e){}
+if(db){try{var sn=await tm(db.collection('news').get());STORIES=BUILTIN.concat(sn.docs.map(function(d){return d.data()}).filter(function(v){return v&&v.imgs&&v.imgs.length})).sort(function(a,b){return String(b.date).localeCompare(String(a.date))||(b.ts||0)-(a.ts||0)})}catch(e){}
+try{var sa=await tm(db.collection('announce').get());AN=sa.docs.map(function(d){return d.data()}).filter(function(v){return v&&v.title}).sort(function(a,b){return (b.pin?1:0)-(a.pin?1:0)||String(b.date).localeCompare(String(a.date))||(b.ts||0)-(a.ts||0)})}catch(e){}
+try{var so=await tm(db.collection('onboard').get());OB=so.docs.map(function(d){return d.data()}).filter(function(v){return v&&v.title&&(v.body||(v.imgs&&v.imgs.length))}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))||(b.ts||0)-(a.ts||0)})}catch(e){}}
+loading=false;draw()})();
+</script></body></html>
