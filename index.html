@@ -101,20 +101,22 @@ function ds(d){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct
 function tgl(i){if(STORIES[i]){STORIES[i]._o=!STORIES[i]._o;draw()}}
 function zoom(i,j){var u=STORIES[i]&&STORIES[i].imgs[j];if(!u)return;$('lbi').src=u;$('lb').style.display='flex'}
 function setSec(k){sec=k;draw();try{window.scrollTo(0,0)}catch(e){}}
-function setTag(t){if(sec=='ob')ocur=t;else cur=t;draw()}
+var ACUR='ทั้งหมด',AGS=['ทั้งหมด','อาคารชุด','หมู่บ้านจัดสรร'],AGE={'ทั้งหมด':'🌈','อาคารชุด':'🏢','หมู่บ้านจัดสรร':'🏘️'};
+function agrp(v){v=String(v||'');return /condo|คอนโด|อาคารชุด/i.test(v)?'อาคารชุด':/village|หมู่บ้าน/i.test(v)?'หมู่บ้านจัดสรร':''}
+function setTag(t){if(sec=='ob')ocur=t;else if(sec=='ann')ACUR=t;else cur=t;draw()}
 function otgl(i){if(OB[i]){OB[i]._o=!OB[i]._o;draw()}}
 function ozoom(i,j){var u=OB[i]&&OB[i].imgs&&OB[i].imgs[j];if(!u)return;$('lbi').src=u;$('lb').style.display='flex'}
 function nl(t){return esc(t).replace(/\n/g,'<br>')}
 function aotgl(i){if(AN[i]){AN[i]._o=!AN[i]._o;draw()}}
 function azoom(i,k){var u=AN[i]&&AN[i].imgs&&AN[i].imgs[k];if(!u)return;$('lbi').src=u;$('lb').style.display='flex'}
-function drawAnn(){var L=AN.map(function(s,i){s._i=i;return s});
-$('list').innerHTML=loading?'<div class="em"><b>🍓</b>กำลังโหลด…</div>':L.length?L.map(function(s){var n=(s.imgs||[]).length,o=s._o;return '<section class="st"><h2 onclick="aotgl('+s._i+')">'+esc(s.title)+'</h2><div class="m">'+(s.pin?'<span class="pin">📌 สำคัญ</span>':'')+'<span class="dt">🗓 '+ds(s.date)+'</span></div>'+(s.body?'<p class="sm ob'+(o?'':' c')+'">'+nl(s.body)+'</p>':'')+'<button type="button" class="tg'+(o?' o':'')+'" onclick="aotgl('+s._i+')">'+(o?'🙈 ย่อ':'📖 อ่านรายละเอียด'+(n?' · '+n+' รูป':''))+'</button>'+(o&&n?'<div class="im1">'+s.imgs.map(function(u,k){return '<div class="pg"><span class="n">รูป '+(k+1)+'/'+n+'</span><img loading="lazy" src="'+esc(u)+'" alt="'+esc(s.title)+'" onclick="azoom('+s._i+','+k+')"></div>'}).join('')+'</div>':'')+'</section>'}).join(''):'<div class="em"><b>📢</b>ยังไม่มีข่าวประชาสัมพันธ์ในตอนนี้</div>'}
+function drawAnn(){var L=AN.map(function(s,i){s._i=i;return s}).filter(function(s){return ACUR=='ทั้งหมด'||agrp(s.grp)==ACUR});
+$('list').innerHTML=loading?'<div class="em"><b>🍓</b>กำลังโหลด…</div>':L.length?L.map(function(s){var n=(s.imgs||[]).length,o=s._o;return '<section class="st"><h2 onclick="aotgl('+s._i+')">'+esc(s.title)+'</h2><div class="m">'+(agrp(s.grp)?'<span class="tag t2">'+AGE[agrp(s.grp)]+' '+agrp(s.grp)+'</span>':'')+(s.pin?'<span class="pin">📌 สำคัญ</span>':'')+'<span class="dt">🗓 '+ds(s.date)+'</span></div>'+(s.body?'<p class="sm ob'+(o?'':' c')+'">'+nl(s.body)+'</p>':'')+'<button type="button" class="tg'+(o?' o':'')+'" onclick="aotgl('+s._i+')">'+(o?'🙈 ย่อ':'📖 อ่านรายละเอียด'+(n?' · '+n+' รูป':''))+'</button>'+(o&&n?'<div class="im1">'+s.imgs.map(function(u,k){return '<div class="pg"><span class="n">รูป '+(k+1)+'/'+n+'</span><img loading="lazy" src="'+esc(u)+'" alt="'+esc(s.title)+'" onclick="azoom('+s._i+','+k+')"></div>'}).join('')+'</div>':'')+'</section>'}).join(''):'<div class="em"><b>📢</b>ยังไม่มีข่าวประชาสัมพันธ์ในหมวดนี้</div>'}
 function draw(){var isO=sec=='ob',tg=isO?OBTAGS:TAGS,cu=isO?ocur:cur,em=isO?OBEMO:EMO,T={hub:['📰 ข่าวสาร MDM','เลือกหัวข้อที่อยากอ่านได้เลย'],ann:['📢 ข่าวประชาสัมพันธ์สำคัญ','ประกาศและเรื่องที่ทุกคนควรรู้'],news:['🎨 การ์ตูนสตอรี่บอร์ด','เรื่องน่ารู้ในการทำงานนิติบุคคล'],ob:['🚀 Onboarding','ข้อมูลการทำงานสำหรับพนักงาน · เริ่มงานให้เข้าใจง่าย']}[sec];
 $('ht').textContent=T[0];$('hs').textContent=T[1];document.title=T[0].replace(/^\S+\s/,'')+' · MDM';
-$('tabs').style.display=(sec=='news'||sec=='ob')?'':'none';
+$('tabs').style.display=(sec=='news'||sec=='ob'||sec=='ann')?'':'none';
 if(sec=='hub'){$('sec').innerHTML='';$('list').innerHTML='<div class="hub"><button type="button" class="h1" onclick="setSec(\'ann\')"><span class="n">1</span><span class="ic">📢</span><span class="tx"><b>ข่าวประชาสัมพันธ์สำคัญ</b><small>ประกาศและเรื่องที่ทุกคนควรรู้</small></span><span class="go">›</span></button><button type="button" class="h2" onclick="setSec(\'news\')"><span class="n">2</span><span class="ic">🎨</span><span class="tx"><b>การ์ตูนสตอรี่บอร์ด</b><small>เรื่องน่ารู้ในการทำงานนิติบุคคล</small></span><span class="go">›</span></button><button type="button" class="h3" onclick="setSec(\'ob\')"><span class="n">3</span><span class="ic">🚀</span><span class="tx"><b>Onboarding</b><small>ข้อมูลการทำงานสำหรับพนักงาน</small></span><span class="go">›</span></button></div>';document.body.classList.remove('rd');return}
 $('sec').innerHTML='<button type="button" class="bkh" onclick="setSec(\'hub\')">‹ กลับเมนูข่าวสาร</button>';
-if(sec=='ann'){document.body.classList.toggle('rd',AN.some(function(x){return x._o}));drawAnn();return}
+if(sec=='ann'){$('tabs').innerHTML=AGS.map(function(t){return '<button type="button" class="'+(t==ACUR?'on':'')+'" onclick="setTag(\''+t+'\')">'+AGE[t]+' '+t+'</button>'}).join('');document.body.classList.toggle('rd',AN.some(function(x){return x._o}));drawAnn();return}
 $('tabs').innerHTML=tg.map(function(t){return '<button type="button" class="'+(t==cu?'on':'')+'" onclick="setTag(\''+esc(t)+'\')">'+(em[t]||'📌')+' '+esc(t)+'</button>'}).join('');
 if(isO){var LO=OB.map(function(s,i){s._i=i;return s}).filter(function(s){return cu=='ทั้งหมด'||s.cat==cu});
 document.body.classList.toggle('rd',LO.some(function(x){return x._o}));
