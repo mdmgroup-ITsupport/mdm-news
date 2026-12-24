@@ -83,7 +83,7 @@ body.rd .tabs{display:none!important}
 @media(min-width:1200px){.w{max-width:1100px}.st h2{font-size:26px}}
 @media(min-width:900px){.hub{flex-direction:row}.hub button{flex:1;flex-direction:column;text-align:center;padding:26px 18px;gap:8px}.hub .tx b{font-size:20px}.hub .tx small{font-size:14px}.hub .go{display:none}.hub .ic{font-size:52px}.hub .n{position:absolute;margin:-8px 0 0 -8px}.hub button{position:relative}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="shim.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="content.js"></script><script src="shim.js"></script>
 </head><body><div class="w">
 <div class="hero"><i class="cl c1"></i><i class="cl c2"></i><span class="sp s1">✨</span><span class="sp s2">🌸</span><span class="sp s3">⭐</span>
 <div class="row"><div class="lg"><img src="logo-cert.jpg" alt="MDM Management Group"></div><div><h1 id="ht">📰 ข่าวสารนิติ</h1><small id="hs">🎨 สตอรี่บอร์ด · เรื่องน่ารู้ในการทำงานนิติบุคคล</small></div></div></div>
@@ -128,5 +128,10 @@ try{db=await window.claude.use('db')}catch(e){}
 if(db){try{var sn=await tm(db.collection('news').get());STORIES=BUILTIN.concat(sn.docs.map(function(d){return d.data()}).filter(function(v){return v&&v.imgs&&v.imgs.length})).sort(function(a,b){return String(b.date).localeCompare(String(a.date))||(b.ts||0)-(a.ts||0)})}catch(e){}
 try{var sa=await tm(db.collection('announce').get());AN=sa.docs.map(function(d){return d.data()}).filter(function(v){return v&&v.title}).sort(function(a,b){return (b.pin?1:0)-(a.pin?1:0)||String(b.date).localeCompare(String(a.date))||(b.ts||0)-(a.ts||0)})}catch(e){}
 try{var so=await tm(db.collection('onboard').get());OB=so.docs.map(function(d){return d.data()}).filter(function(v){return v&&v.title&&(v.body||(v.imgs&&v.imgs.length))}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))||(b.ts||0)-(a.ts||0)})}catch(e){}}
+try{var C=window.MDM_CONTENT||{};
+function so(a,b){return (b.pin?1:0)-(a.pin?1:0)||String(b.date).localeCompare(String(a.date))}
+if(C.announce&&C.announce.length)AN=C.announce.filter(function(v){return v&&v.title}).concat(AN).sort(so);
+if(C.onboard&&C.onboard.length)OB=C.onboard.filter(function(v){return v&&v.title}).concat(OB).sort(so);
+if(C.stories&&C.stories.length)STORIES=STORIES.concat(C.stories.filter(function(v){return v&&v.title&&v.imgs&&v.imgs.length})).sort(function(a,b){return String(b.date).localeCompare(String(a.date))})}catch(e){}
 loading=false;draw()})();
 </script></body></html>
