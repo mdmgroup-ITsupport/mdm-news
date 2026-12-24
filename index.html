@@ -126,6 +126,17 @@ var L=STORIES.map(function(s,i){s._i=i;return s}).filter(function(s){return cu==
 document.body.classList.toggle('rd',L.some(function(x){return x._o}));$('list').innerHTML=loading?'<div class="em"><b>🍓</b>กำลังโหลด…</div>':L.length?L.map(function(s){return '<section class="st"><h2 onclick="tgl('+s._i+')">'+esc(s.title)+'</h2><div class="m">'+(agrp(s.grp)?'<span class="tag t5">'+AGE[agrp(s.grp)]+' '+(agrp(s.grp)=='อาคารชุด'?'นิติบุคคลอาคารชุด':'นิติบุคคลหมู่บ้านจัดสรร')+'</span>':'')+'<span class="tag '+(TC[s.tag]||'')+'">'+(EMO[s.tag]||'📌')+' '+esc(s.tag)+'</span><span class="dt">🗓 '+ds(s.date)+'</span></div>'+(s.sum?'<p class="sm'+(s._o?'':' c')+'">'+esc(s.sum)+'</p>':'')+'<button type="button" class="tg'+(s._o?' o':'')+'" onclick="tgl('+s._i+')">'+(s._o?'🙈 ซ่อนสตอรี่บอร์ด':'📖 ดูสตอรี่บอร์ด ('+(s.imgs||[]).length+' หน้า)')+'</button>'+(s._o?'<div class="im1">'+(s.imgs||[]).map(function(u,j){return '<div class="pg"><span class="n">หน้า '+(j+1)+'/'+s.imgs.length+'</span><img loading="lazy" src="'+esc(u)+'" alt="'+esc(s.title)+'" onclick="zoom('+s._i+','+j+')"></div>'}).join('')+'</div>':'')+'</section>'}).join(''):'<div class="em"><b>🐣</b>ยังไม่มีเรื่องในหมวดนี้ เดี๋ยวมาเล่าให้ฟังนะ</div>'}
 draw();
 window.addEventListener('scroll',function(){$('up').classList.toggle('on',window.scrollY>400)},{passive:true});
+function popToday(){var d=new Date(Date.now()+7*3600*1000);return d.toISOString().slice(0,10)}
+function popClose(){var e=document.getElementById('pop');if(e)e.remove()}
+function popHide(id){try{localStorage.setItem('mdmpop_'+id,popToday())}catch(e){}popClose()}
+function popGo(l){popClose();if(l)setSec(l)}
+function showPop(C){var p=C&&C.popup;if(!p||!p.on||!p.img||sec!='hub'||document.getElementById('pop'))return;var t=popToday();if(p.from&&t<p.from)return;if(p.to&&t>p.to)return;var id=p.id||'pop';try{if(localStorage.getItem('mdmpop_'+id)==t)return}catch(e){}
+var st=document.createElement('style');st.textContent='#pop{position:fixed;inset:0;z-index:20;background:rgba(40,50,100,.55);display:flex;align-items:center;justify-content:center;padding:14px}#pop .pb{position:relative;width:100%;max-width:620px;background:#fff;border-radius:22px;padding:10px 10px 12px;box-shadow:0 12px 40px rgba(40,50,120,.35);text-align:center}#pop .px{position:absolute;top:-12px;right:-6px;width:38px;height:38px;border-radius:50%;border:3px solid #fff;background:#ff7aa8;color:#fff;font-size:20px;font-weight:700;cursor:pointer;line-height:1}#pop img{display:block;width:100%;max-height:68vh;object-fit:contain;border-radius:14px;cursor:pointer}#pop .pn{margin-top:10px;border:0;border-radius:999px;padding:10px 18px;background:#eef2ff;color:#3b4a8a;font:inherit;font-weight:700;cursor:pointer}';document.head.appendChild(st);
+var o=document.createElement('div');o.id='pop';var b=document.createElement('div');b.className='pb';
+var x=document.createElement('button');x.type='button';x.className='px';x.setAttribute('aria-label','ปิด');x.textContent='✕';x.onclick=popClose;
+var im=document.createElement('img');im.src=p.img;im.alt=p.title||'ประกาศ';im.onclick=function(){popGo(p.link)};
+var n=document.createElement('button');n.type='button';n.className='pn';n.textContent='ไม่แสดงอีกวันนี้';n.onclick=function(){popHide(id)};
+b.appendChild(x);b.appendChild(im);b.appendChild(n);o.appendChild(b);o.onclick=function(e){if(e.target===o)popClose()};document.body.appendChild(o)}
 (async function(){var db=null,tm=function(p){return Promise.race([p,new Promise(function(_,r){setTimeout(r,6000)})])};
 try{db=await window.claude.use('db')}catch(e){}
 if(db){try{var sn=await tm(db.collection('news').get());STORIES=BUILTIN.concat(sn.docs.map(function(d){return d.data()}).filter(function(v){return v&&v.imgs&&v.imgs.length})).sort(function(a,b){return String(b.date).localeCompare(String(a.date))||(b.ts||0)-(a.ts||0)})}catch(e){}
@@ -136,5 +147,5 @@ function so(a,b){return (b.pin?1:0)-(a.pin?1:0)||String(b.date).localeCompare(St
 if(C.announce&&C.announce.length)AN=C.announce.filter(function(v){return v&&v.title}).concat(AN).sort(so);
 if(C.onboard&&C.onboard.length)OB=C.onboard.filter(function(v){return v&&v.title}).concat(OB).sort(so);
 if(C.stories&&C.stories.length)STORIES=STORIES.concat(C.stories.filter(function(v){return v&&v.title&&v.imgs&&v.imgs.length})).sort(function(a,b){return String(b.date).localeCompare(String(a.date))})}catch(e){}
-loading=false;draw()})();
+loading=false;draw();try{showPop(window.MDM_CONTENT||{})}catch(e){}})();
 </script></body></html>
